@@ -15,7 +15,7 @@ arm机器:<br>
 192.168.5.204
 
 
-<br>配置文件：<br>
+<br>配置文件toplogy.yaml(Code里面有)：<br>
 global:<br>
   user: "tidb"<br>
   ssh_port: 22<br>
@@ -27,7 +27,7 @@ monitored:<br>
   node_exporter_port: 9100<br>
   blackbox_exporter_port: 9115<br>
 <br>
-pd_servers:<br>
+pd_servers: <br>
   - host: 192.168.3.61<br>
   - host: 192.168.3.62<br>
   - host: 192.168.3.63<br>
