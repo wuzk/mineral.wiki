@@ -2,7 +2,7 @@ gitlab版本12.0.0-ee
 备份：
 gitlab-rake gitlab:backup:create
 
-定时备份：
+定时备份(linux cron)：
 /opt/gitlab/bin/gitlab-rake gitlab:backup:create CRON=1
 
 还原：
