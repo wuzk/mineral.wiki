@@ -127,11 +127,12 @@ irb(main):003:0> Notify.test_email('abc@test.com', 'Message Subject', 'Message B
 
 ```
 https://docs.gitlab.com/ee/raketasks/backup_restore.html#configuring-cron-to-make-daily-backups
+https://wxaxiaoyao.cn/article/67
 12.1之前版本
 备份：
 gitlab-rake gitlab:backup:create
 
-恢复
+恢复(修改权限chmod):
 cp 1493107454_2020_04_25_12.0.0-ee_gitlab_backup.tar /var/opt/gitlab/backups/  
 
 gitlab-ctl stop unicorn
