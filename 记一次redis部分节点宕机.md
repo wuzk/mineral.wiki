@@ -16,3 +16,28 @@ e79c480cd1edb52cb4439f10b707dedadb6c1844 10.0.4.93:6379@16379 master - 0 1602823
 连接10.0.4.110集群，使用scp命令将主节点的dump.rdb拷贝到从节点
 scp dump.rdb root@10.0.4.94:/usr/local/redis-5.0.5/redis_cluster/6379/
 启动redis就可以连接到集群，也可以参照上面链接的文档将从节点改为原来的主节点。
+
+
+
+如果主节点挂掉从节点切换到主节点后，原来主节点关机或宕机
+恢复过程：
+http://blog.itpub.net/28939273/viewspace-2666937/
+
+登录所有节点执行：
+cluster forget 493901e3d7e20c6b293b2214e167f9bb212324af (原来主节点id)
+[root@192-13-168-77 data]# redis-cli -h 192.13.168.77 -p 6379 -c
+
+192.13.168.77:6379> CLUSTER FORGET 493901e3d7e20c6b293b2214e167f9bb212324af 
+OK
+192.13.168.78:6379> CLUSTER FORGET 493901e3d7e20c6b293b2214e167f9bb212324af 
+OK
+......
+
+删除原主节点一下文件：
+appendonly.aof  dump.rdb  nodes-6379.conf
+
+
+
+
+添加slave节点
+redis-cli --cluster add-node 127.0.0.1:6386 127.0.0.1:6385 --cluster-slave --cluster-master-id 46f0b68b3f605b3369d3843a89a2b4a164ed21e8
