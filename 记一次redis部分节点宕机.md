@@ -21,9 +21,9 @@ scp dump.rdb root@10.0.4.94:/usr/local/redis-5.0.5/redis_cluster/6379/
 
 如果主节点挂掉从节点切换到主节点后，原来主节点关机或宕机
 恢复过程：
-http://blog.itpub.net/28939273/viewspace-2666937/
-
-即使将原来的主节点作为新主节点的副本使用，操作步骤如下：
+http://blog.itpub.net/28939273/viewspace-2666937/  <br>
+https://blog.csdn.net/weixin_42440345/article/details/95048739 <br>
+即使将原来的主节点作为新主节点的副本使用，操作步骤如下：<br>
 1.登录所有节点执行：<br>
 cluster forget 493901e3d7e20c6b293b2214e167f9bb212324af (原来主节点id)<br>
 例如：<br>
