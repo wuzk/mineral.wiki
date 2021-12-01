@@ -1,21 +1,21 @@
-https://www.cnblogs.com/xiao-xue-di/p/11102315.html
+https://www.cnblogs.com/xiao-xue-di/p/11102315.html<br>
 
-由于私有云环境问题，导致了一个主节点宕机，从节点升级为了主节点。
-机器恢复后重启redis不能加入集群，原因从节点数据和主节点数据不一致导致。
-需要将主节点数据拷贝到新从节点上：
-如何知道主从节点呢，可以连接集群通过cluster node命令如下：
+由于私有云环境问题，导致了一个主节点宕机，从节点升级为了主节点。<br>
+机器恢复后重启redis不能加入集群，原因从节点数据和主节点数据不一致导致。<br>
+需要将主节点数据拷贝到新从节点上：<br>
+如何知道主从节点呢，可以连接集群通过cluster node命令如下：<br>
 
-f59a642efc49830612a183d52ae3fba8ade823b3 10.0.4.124:6379@16379 slave e79c480cd1edb52cb4439f10b707dedadb6c1844 0 1602823052807 6 connected
-d3d0d7e3548b112541d4c14384ca8c388f67fd95 10.0.4.110:6379@16379 myself,master - 0 1602822851000 3 connected 10923-16383
-493901e3d7e20c6b293b2214e167f9bb212324af :0@0 slave,fail,noaddr d3d0d7e3548b112541d4c14384ca8c388f67fd95 1602816813740 1602816807726 4 disconnected
-cdb57eef105da2069b6dd8961db7bdf2603386bf 10.0.4.95:6379@16379 slave 9283d659ab0c6177126cf8496319c0101949180b 0 1602823053810 5 connected
-9283d659ab0c6177126cf8496319c0101949180b 10.0.4.91:6379@16379 master - 0 1602823054814 1 connected 0-5460
-e79c480cd1edb52cb4439f10b707dedadb6c1844 10.0.4.93:6379@16379 master - 0 1602823048799 2 connected 5461-10922
+f59a642efc49830612a183d52ae3fba8ade823b3 10.0.4.124:6379@16379 slave e79c480cd1edb52cb4439f10b707dedadb6c1844 0 1602823052807 6 connected<br>
+d3d0d7e3548b112541d4c14384ca8c388f67fd95 10.0.4.110:6379@16379 myself,master - 0 1602822851000 3 connected 10923-16383<br>
+493901e3d7e20c6b293b2214e167f9bb212324af :0@0 slave,fail,noaddr d3d0d7e3548b112541d4c14384ca8c388f67fd95 1602816813740 1602816807726 4 disconnected<br>
+cdb57eef105da2069b6dd8961db7bdf2603386bf 10.0.4.95:6379@16379 slave 9283d659ab0c6177126cf8496319c0101949180b 0 1602823053810 5 connected<br>
+9283d659ab0c6177126cf8496319c0101949180b 10.0.4.91:6379@16379 master - 0 1602823054814 1 connected 0-5460<br>
+e79c480cd1edb52cb4439f10b707dedadb6c1844 10.0.4.93:6379@16379 master - 0 1602823048799 2 connected 5461-10922<br>
 
-从0@0中可以看出失败节点的id（493901e3d7e20c6b293b2214e167f9bb212324af ）和主节点的id（d3d0d7e3548b112541d4c14384ca8c388f67fd95 ），通过id我们看出新主节点的ip为10.0.4.110
-连接10.0.4.110集群，使用scp命令将主节点的dump.rdb拷贝到从节点
-scp dump.rdb root@10.0.4.94:/usr/local/redis-5.0.5/redis_cluster/6379/
-启动redis就可以连接到集群，也可以参照上面链接的文档将从节点改为原来的主节点。
+从0@0中可以看出失败节点的id（493901e3d7e20c6b293b2214e167f9bb212324af ）和主节点的id（d3d0d7e3548b112541d4c14384ca8c388f67fd95 ），通过id我们看出新主节点的ip为10.0.4.110<br>
+连接10.0.4.110集群，使用scp命令将主节点的dump.rdb拷贝到从节点<br>
+scp dump.rdb root@10.0.4.94:/usr/local/redis-5.0.5/redis_cluster/6379/<br>
+启动redis就可以连接到集群，也可以参照上面链接的文档将从节点改为原来的主节点。<br>
 
 
 
