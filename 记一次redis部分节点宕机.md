@@ -23,8 +23,10 @@ scp dump.rdb root@10.0.4.94:/usr/local/redis-5.0.5/redis_cluster/6379/
 恢复过程：
 http://blog.itpub.net/28939273/viewspace-2666937/
 
-登录所有节点执行：
+即使将原来的主节点作为新主节点的副本使用，操作步骤如下：
+1.登录所有节点执行：
 cluster forget 493901e3d7e20c6b293b2214e167f9bb212324af (原来主节点id)
+例如：
 [root@192-13-168-77 data]# redis-cli -h 192.13.168.77 -p 6379 -c
 
 192.13.168.77:6379> CLUSTER FORGET 493901e3d7e20c6b293b2214e167f9bb212324af 
@@ -33,11 +35,15 @@ OK
 OK
 ......
 
-删除原主节点一下文件：
+2.删除原主节点以下文件：
 appendonly.aof  dump.rdb  nodes-6379.conf
 
 
+3.添加slave节点
+redis-cli --cluster add-node 10.0.4.95:6379 10.0.4.91:6379 --cluster-slave --cluster-master-id 46f0b68b3f605b3369d3843a89a2b4a164ed21e8
 
+add-node: 后面的分别跟着新加入的slave和slave对应的master
 
-添加slave节点
-redis-cli --cluster add-node 127.0.0.1:6386 127.0.0.1:6385 --cluster-slave --cluster-master-id 46f0b68b3f605b3369d3843a89a2b4a164ed21e8
+cluster-slave：表示加入的是slave节点
+
+--cluster-master-id：表示slave对应的master的node ID
